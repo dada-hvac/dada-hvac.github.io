@@ -346,5 +346,5 @@ body:not(:has(.consult-bar)) { padding-bottom: 0; }
 }
 
 @media (max-width: 480px) {
-    body:has(.consult-bar) { padding-bottom: 175px; }
+    body:has(.consult-bar) { padding-bottom: 0; }
 }
