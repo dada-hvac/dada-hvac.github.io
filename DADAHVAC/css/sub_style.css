@@ -89,11 +89,6 @@ input[type="date"].form-control { display: block; min-width: 0; }
   font-weight: 700;
 }
 
-.step-item:nth-child(2) {
-  background-color: #d3e4ff;
-  color: #1e4bb8;
-}
-
 /* Form Grid Layout */
 .form-grid {
   display: grid;
