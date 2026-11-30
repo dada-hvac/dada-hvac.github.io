@@ -76,6 +76,17 @@ input[type="date"].form-control { display: block; min-width: 0; }
   font-size: 17px;
   font-weight: 600;
   color: var(--text-sub);
+  transition: all 0.25s;
+}
+
+.step-item.done {
+  background-color: #d3e4ff;
+  color: #1e4bb8;
+}
+
+.step-item.done::before {
+  content: "✓ ";
+  font-weight: 700;
 }
 
 .step-item:nth-child(2) {
