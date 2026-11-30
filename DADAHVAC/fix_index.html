@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>빠른 상담신청</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 상담 신청 하단 고정 바 / 배너 -->
+  <div class="consult-bar">
+    <div class="container">
+      
+      <!-- 전화번호 및 안내 -->
+      <div class="phone-box">
+        <div class="icon-phone">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+        </div>
+        <div class="phone-info">
+          <span class="phone-number">1666-9727</span>
+          <span class="phone-sub">빠른 상담신청</span>
+        </div>
+      </div>
+
+      <!-- 입력 폼 -->
+      <form id="consultForm" class="form-box">
+        <div class="input-group">
+          <input type="text" id="userName" name="name" placeholder="이름" required>
+        </div>
+        <div class="input-group">
+          <input type="tel" id="userPhone" name="phone" placeholder="연락처(-생략)" required>
+        </div>
+        
+        <div class="agree-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agreePrivacy" required>
+            <span class="checkmark"></span>
+            개인정보 수집/이용에 동의
+          </label>
+          <button type="button" class="btn-modal" onclick="toggleModal(true)">내용보기</button>
+        </div>
+
+        <button type="submit" class="btn-submit">상담신청</button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- 개인정보동의 모달 팝업 -->
+  <div id="privacyModal" class="modal-overlay">
+    <div class="modal-content">
+      <h3>개인정보 수집 및 이용 동의</h3>
+      <div class="modal-body">
+        <p>1. 수집 항목: 이름, 연락처</p>
+        <p>2. 수집 및 이용 목적: 설치 및 판매 상품 상담 및 안내 서비스 제공</p>
+        <p>3. 보유 및 이용 기간: 상담 완료 후 3개월 간 보관 후 파기</p>
+      </div>
+      <button type="button" class="btn-close" onclick="toggleModal(false)">확인</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

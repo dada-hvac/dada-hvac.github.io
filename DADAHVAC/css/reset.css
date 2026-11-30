@@ -1,0 +1,105 @@
+@charset "UTF-8";
+@import url(font.css);
+
+/* ★ 헤더와 푸터의 높이를 이 값 하나로 맞춥니다. 높이를 바꾸고 싶으면 여기만 수정하세요. */
+:root { --hf-h: 90px; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth;  }
+body { font-family: 'Pretendard', '맑은 고딕', sans-serif; font-size: 16px; color: #222; }
+li { list-style: none; }
+img,input { vertical-align: middle; }
+a { text-decoration: none; color:#222; }
+.inner { width: 1600px; margin: 0 auto; }
+
+
+
+header { background: rgba(255, 255, 255,1); cursor: pointer; position: relative; z-index: 100; border-bottom: 1px solid #dedede; min-height: var(--hf-h); }
+header .inner { display: flex; justify-content: space-between; align-items: center; min-height: calc(var(--hf-h) - 1px); }
+header h2 { width: 150px; margin: 5px; }
+header img { width: 100%; }
+
+/* 주메뉴 : 헤더 높이만큼 늘려서 가운데 정렬 (서브메뉴가 헤더 맨 아래에서 열리도록) */
+header .menu {  display: flex; align-self: stretch; }
+header .menu > li { position: relative; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 35px; text-align: center; margin-right: 120px; }
+header .menu > li > a { font-weight: 500; display: block; }
+
+/* 서브메뉴 */
+header .menu .sub_menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 180px;
+    padding: 10px 0;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+header .menu > li:hover .sub_menu { display: block; }
+header .menu .sub_menu li { margin: 0; font-size: 16px; line-height: 40px; white-space: nowrap; }
+header .menu .sub_menu li a { display: block; padding: 0 20px; font-weight: 400; }
+header .menu .sub_menu li a:hover { background: #f2f5fa; color: #324a71; font-weight: 600; }
+
+/* 견적 문의 */
+header p { padding-top: 0; }
+header p a { font-size: 18px; border: 1px solid #222222; padding: 8px; border-radius: 15px; }
+header p a:hover { font-size: 18px; background: #324a71; color: #fff;  padding: 8px; border-radius: 15px; }
+
+/** 하단 고정 상담 바 **/
+.consult-bar {
+    position: fixed; left: 0; bottom: 0;
+    width: 100%; height: 90px;
+    background: #fff;
+    border-top: 1px solid #dedede;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    z-index: 200;
+}
+.consult-bar .inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.phone-box { display: flex; align-items: center; gap: 14px; }
+.icon-phone { width: 48px; height: 48px; border-radius: 50%; background: #324a71; color: #fff; display: flex; align-items: center; justify-content: center; }
+.icon-phone svg { width: 24px; height: 24px; }
+.phone-info { display: flex; flex-direction: column; }
+.phone-number { font-size: 25px; font-weight: 700; color: #fff; line-height: 1.1; }
+.phone-sub { font-size: 22px; color: #555; }
+
+.form-box { display: flex; align-items: center; gap: 12px; }
+.form-box input[type="text"],
+.form-box input[type="tel"] { width: 200px; height: 48px; padding: 0 16px; border: 1px solid #ccc; border-radius: 12px; font-size: 16px; }
+.agree-group { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.checkbox-label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.btn-modal { border: none; background: none; text-decoration: underline; color: #777; cursor: pointer; font-size: 14px; }
+.btn-submit { height: 48px; padding: 0 36px; border: none; border-radius: 12px; background: #324a71; color: #fff; font-size: 18px; font-weight: 600; cursor: pointer; }
+.btn-submit:hover { background: #263a5a; }
+
+/* 모달 */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 300; align-items: center; justify-content: center; }
+.modal-overlay.on { display: flex; }
+.modal-content { width: 460px; padding: 40px; background: #fff; border-radius: 20px; }
+.modal-content h3 { font-size: 22px; margin-bottom: 20px; }
+.modal-body p { line-height: 1.8; color: #555; }
+.btn-close { display: block; margin: 30px auto 0; padding: 12px 40px; border: none; border-radius: 12px; background: #324a71; color: #fff; font-size: 16px; cursor: pointer; }
+
+/* 고정 바에 푸터가 가려지지 않게 */
+body { padding-bottom: 90px; }
+
+/** footer : 높이는 헤더와 같은 --hf-h (내용이 더 길어지면 자동으로 늘어남) **/
+footer { background: #f5f7fa; border-top: 1px solid #dedede; margin-top: 100px; padding: 0; min-height: var(--hf-h); display: flex; align-items: center; }
+footer .inner { display: flex; align-items: center; gap: 80px; }
+
+.ft_logo { width: 150px; flex-shrink: 0; }
+.ft_logo img { width: 100%; }
+
+.ft_info ul { display: flex; flex-wrap: wrap; margin-bottom: 12px; }
+.ft_info ul li { position: relative; font-size: 16px; line-height: 1.8; color: #555; padding-right: 20px; margin-right: 20px; }
+.ft_info ul li::after { content: ""; position: absolute; right: 0; top: 50%; width: 1px; height: 12px; margin-top: -6px; background: #ccc; }
+.ft_info ul li:last-child { padding-right: 0; margin-right: 0; }
+.ft_info ul li:last-child::after { display: none; }
+.ft_info a { color: #555; }
+
+/* 낮아진 푸터에 3줄이 들어가도록 글자/줄간격을 조금 줄임 */
+.ft_info p { margin-bottom: 2px; font-size: 14px; line-height: 1.5; color: #555; }
+.ft_info .copy { margin-top: 6px; margin-bottom: 0; font-size: 13px; color: #555; }

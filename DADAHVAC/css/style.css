@@ -1,0 +1,126 @@
+/************************************/
+ h4 { font-size: 30px; margin-bottom: 80px; text-align: center; }
+
+/* 메인비주얼 영상 */
+.main_visual {background: #fff; }
+.main_visual p { overflow: hidden; background: #fff; }
+.main_visual video { display: block; width: 100%; background: transparent;margin-bottom: 80px; }
+.main_visual h6 { font-weight: 200; font-size: 27px; padding: 35px; }
+.main_visual h2 { font-size: 30px; padding-left: 35px;}
+
+/** .s1 **/
+.s1 { position: relative; padding-bottom: 120px; }
+
+.s1 ul { display: flex; justify-content: space-between; gap: 30px;cursor: pointer;  }
+
+.s1 li:nth-child(1) { background-image: url(../img/airconbuy.png); }
+.s1 li:nth-child(2) { background-image: url(../img/aircon_ex.png); }
+.s1 li:nth-child(3) { background-image: url(../img/aircon_removed.png); }
+.s1 li:nth-child(4) { background-image: url(../img/aircon_clean.png); }
+
+.s1 ul li {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex: 1;
+    height: 360px;
+    border: 1px solid #324a71;
+    border-radius: 40px;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 호버 때 깔리는 막 */
+.s1 ul li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* 아이콘, 글자: 평소엔 숨김 */
+.s1 ul li p,
+.s1 ul li span {
+    position: relative;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+.s1 ul li p { width: 56px; height: 56px; }
+.s1 ul li p img { width: 100%; height: 100%; }
+
+/* 호버 */
+.s1 ul li:hover::before { opacity: 1; }
+.s1 ul li:hover p,
+.s1 ul li:hover span { opacity: 1; transform: translateY(0); }
+
+/** .s2 **/
+.s2 { padding: 100px 0;  border-top: 1px solid #dedede; }
+.s2 ul { cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px 2%;
+    width: 1200px;
+    margin: 0 auto; }
+.s2 ul li { 
+    width: 32%;
+    text-align: center;
+    overflow: hidden;
+    border: 1px solid #dfdfdf;
+    border-radius: 30px; }
+.s2 ul li img {
+    display: block;
+    width: 50%;
+    margin: 0 auto;            /* 50%로 줄어든 이미지를 li 가운데로 */
+    transition: transform 0.4s ease; }
+.s2 ul li span {
+    display: block;
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 30px; }
+
+/* 호버: 이미지만 확대 */
+.s2 ul li:hover img { transform: scale(1.1); }
+
+/** .s3 **/
+.s3 { padding: 100px 0; border-top: 1px solid #dedede;  }
+.s3 .inner { position: relative; width: 1400px; }
+.s3 h4 { font-size: 30px; text-align: center; margin-bottom: 110px; }
+
+.s3 .sigong_swiper { width: 1200px; margin: 0 auto; padding-bottom: 50px; }
+.s3 .swiper-slide { text-align: center;  cursor: pointer; }
+.s3 .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.s3 .swiper-slide img:hover {
+    transform: scale(0.9);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+.s3 .swiper-slide p { margin-top: 15px; font-size: 18px; font-weight: 500; }
+
+/* 화살표 색 */
+.s3 .swiper-button-prev,
+.s3 .swiper-button-next { color: #324a71; }
+
+
+
+

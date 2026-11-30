@@ -1,0 +1,298 @@
+@charset "UTF-8";
+body {
+    padding-bottom: 0;
+}
+
+/* ==========================================================
+   서브페이지(견적문의) 전용 CSS
+   - 헤더 / 푸터 / 기본 설정은 reset.css 에 있으므로
+     이 파일에서는 제거했습니다 (중복 방지)
+   - HTML 에서 불러오는 순서 (아래 순서를 꼭 지켜주세요)
+       reset.css → 이 파일 → responsive.css
+       (fix_style.css 는 메인페이지 하단 고정바용이라 서브페이지에는 필요 없음)
+   ========================================================== */
+
+:root {
+  --primary-color: #1e62d0;
+  --primary-hover: #154fb5;
+  --bg-color: #f4f7f9;
+  --card-bg: #ffffff;
+  --border-color: #dcdfe6;
+  --text-main: #333333;
+  --text-sub: #666666;
+}
+
+/* ★ 헤더/푸터가 깨졌던 원인:
+   예전에는 body 에 display:flex + align-items:center 가 걸려 있어서
+   header, main, footer 가 모두 가운데로 쪼그라들었습니다.
+   → body 는 일반 흐름으로 두고, 폼 카드 영역(.sub_main)만 가운데 정렬합니다. */
+body { margin-bottom: 0;
+  background-color: var(--bg-color);
+}
+
+/* 서브페이지에는 하단 고정 상담 바가 없으므로, 공통 CSS 가 주는 하단 여백을 없앱니다.
+   (HTML 의 <body class="sub_page"> 필요 / 클래스 선택자라 순서와 상관없이 우선 적용) */
+body.sub_page { padding-bottom: 0; }
+
+/* 안드로이드 크롬 날짜 입력칸이 카드 밖으로 삐져나오는 것 방지 */
+input[type="date"].form-control { display: block; min-width: 0; }
+
+/* 폼 카드를 가운데 놓는 영역 (header 와 footer 사이) */
+.sub_main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 70px 20px 90px;              /* [키움] 50px 20px → 70px 20px 90px */
+  min-height: calc(100vh - 200px);
+}
+
+/* Form Container Card */
+.quote-card {
+  background: var(--card-bg);
+  width: 90vw;                          /* [키움] 85vw → 90vw */
+  max-width: 1280px;                    /* [키움] 980px → 1280px */
+  min-height: 700px;                    /* [키움] 600px → 700px */
+  border-radius: 20px;                  /* [키움] 16px → 20px */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  padding: 56px 64px;                   /* [키움] 32px → 56px 64px */
+  display: flex;
+  flex-direction: column;
+  /* height / overflow 제거: 헤더·푸터가 있으니 카드 안 스크롤 대신 페이지 스크롤 사용 */
+}
+
+/* Steps Indicator Header */
+.step-header {
+  display: flex;
+  background: #eef2f5;
+  border-radius: 12px;                  /* [키움] 10px → 12px */
+  overflow: hidden;
+  margin-bottom: 44px;                  /* [키움] 28px → 44px */
+}
+
+.step-item {
+  flex: 1;
+  text-align: center;
+  padding: 18px 10px;                   /* [키움] 12px → 18px */
+  font-size: 17px;                      /* [키움] 14px → 17px */
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: all 0.3s;
+}
+
+.step-item.active {
+  background-color: #d3e4ff;
+  color: #1e4bb8;
+}
+
+/* Form Grid Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;                            /* [키움] 32px → 64px */
+}
+
+.section-title {
+  font-size: 20px;                      /* [키움] 16px → 20px */
+  font-weight: 700;
+  margin-bottom: 24px;                  /* [키움] 16px → 24px */
+  color: var(--text-main);
+}
+
+.required-star {
+  color: #e53935;
+  margin-right: 2px;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 22px;                  /* [키움] 14px → 22px */
+  display: flex;
+  align-items: center;
+}
+
+.form-group label {
+  width: 130px;                         /* [키움] 100px → 130px */
+  font-size: 16px;                      /* [키움] 13px → 16px */
+  font-weight: 600;
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.input-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.form-control {
+  width: 100%;
+  height: 50px;                         /* [키움] 38px → 50px */
+  padding: 10px 16px;                   /* [키움] 8px 12px → 10px 16px */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;                   /* [키움] 6px → 8px */
+  font-size: 16px;                      /* [키움] 13px → 16px */
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+}
+
+.input-hint {
+  position: absolute;
+  right: 14px;                          /* [키움] 10px → 14px */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;                      /* [키움] 11px → 13px */
+  color: #999;
+  pointer-events: none;
+}
+
+textarea.form-control {
+  height: 120px;                        /* [키움] 70px → 120px */
+  resize: none;
+}
+
+/* Radio & Checkbox Button Groups */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;                            /* [키움] 6px → 10px */
+}
+
+.btn-option {
+  position: relative;
+}
+
+.btn-option input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.btn-option label {
+  display: inline-block;
+  width: auto;
+  padding: 11px 20px;                   /* [키움] 6px 12px → 11px 20px */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;                   /* [키움] 6px → 8px */
+  font-size: 15px;                      /* [키움] 12px → 15px */
+  background: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+}
+
+.btn-option input:checked + label {
+  border-color: var(--primary-color);
+  background-color: #eff5ff;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Bottom Section */
+.privacy-container {
+  margin-top: 28px;                     /* [키움] 16px → 28px */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;                            /* [키움] 8px → 10px */
+  font-size: 15px;                      /* [키움] 12px → 15px */
+}
+
+.privacy-container input[type="checkbox"] {
+  width: 18px;                          /* [키움] 새로 추가 */
+  height: 18px;
+}
+
+.privacy-container a {
+  color: #666;
+  text-decoration: underline;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 62px;                         /* [키움] 48px → 62px */
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 19px;                      /* [키움] 16px → 19px */
+  font-weight: bold;
+  border: none;
+  border-radius: 31px;                  /* [키움] 24px → 31px */
+  cursor: pointer;
+  margin-top: 24px;                     /* [키움] 16px → 24px */
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.submit-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   태블릿 + 터치 (~1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+  .sub_main { padding: 40px 20px; }
+  .quote-card { padding: 28px; }
+  .form-grid { gap: 24px; }
+
+  /* 터치 영역 44px 이상 */
+  .form-control { height: 44px; font-size: 16px; }
+  textarea.form-control { height: 90px; }
+  .btn-option label { padding: 11px 16px; font-size: 14px; }
+  .submit-btn { height: 52px; font-size: 17px; }
+  .privacy-container { font-size: 13px; }
+  .privacy-container input[type="checkbox"] { width: 20px; height: 20px; }
+  .privacy-container a { padding: 10px 4px; }
+
+  /* 탭 효과 */
+  .btn-option label,
+  .submit-btn { touch-action: manipulation; -webkit-tap-highlight-color: rgba(30, 98, 208, 0.15); }
+  .submit-btn:hover { background-color: var(--primary-color); }
+  .submit-btn:active { background-color: var(--primary-hover); }
+  .btn-option label:active { background-color: #eff5ff; }
+  body {
+    padding-bottom: 0;
+}
+
+}
+
+/* ==========================================================
+   모바일 (~768px)
+   ========================================================== */
+@media (max-width: 768px) {
+  .sub_main { padding: 24px 12px; min-height: 0; }
+  .quote-card { width: 100%; padding: 22px 16px; border-radius: 12px; min-height: 0; }
+
+  .step-header { margin-bottom: 20px; }
+  .step-item { padding: 10px 4px; font-size: 12px; }
+
+  .form-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  /* 라벨을 입력창 위로 */
+  .form-group { flex-direction: column; align-items: stretch; margin-bottom: 16px; }
+  .form-group > label { width: 100%; margin-bottom: 6px; }   /* > 로 항목 제목 라벨만 선택 (옵션 버튼 라벨 제외) */
+
+  .privacy-container { justify-content: flex-start; flex-wrap: wrap; }
+  body {
+    padding-bottom: 0;
+}
+
+}
+
+/* ==========================================================
+   작은 모바일 (~480px)
+   ========================================================== */
+@media (max-width: 480px) {
+  .step-item { font-size: 11px; }
+  .btn-option label { padding: 10px 12px; font-size: 13px; }
+  body {
+    padding-bottom: 0;
+}
+
+}

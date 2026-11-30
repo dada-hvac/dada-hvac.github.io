@@ -1,0 +1,323 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   다다공조 반응형 CSS
+   - style.css 보다 "뒤에" 불러와야 합니다 (index.html 참고)
+   - 1280px 이하 : 작은 데스크톱
+   - 1024px 이하 : 태블릿
+   -  768px 이하 : 모바일 (햄버거 메뉴)
+   -  480px 이하 : 작은 모바일
+   ========================================================== */
+
+/* 햄버거 버튼: 데스크톱에서는 숨김 */
+.menu_btn { display: none; }
+
+/* ---------- 1680px 이하: 이너 가변 ---------- */
+@media (max-width: 1680px) {
+    .inner { width: 100%; padding: 0 40px; }
+    .s2 .inner { padding: 0; }
+    .s3 .inner { width: 100%; max-width: 1400px; padding: 0 50px; }
+}
+
+/* ---------- 1280px 이하: 작은 데스크톱 ---------- */
+@media (max-width: 1280px) {
+    header .menu > li { margin-right: 70px; }
+    .s2 ul { width: 100%; }
+    .s3 .sigong_swiper { width: 100%; }
+}
+
+/* ==========================================================
+   태블릿 (~1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+    .inner { padding: 0 30px; }
+
+    h4 { font-size: 26px; margin-bottom: 50px; }
+
+    /* 헤더 */
+    header .inner { align-items: center; }
+    header .menu { padding-top: 0; }
+    header .menu > li { font-size: 18px; margin-right: 40px; }
+    header p { padding-top: 0; }
+    header p a,
+    header p a:hover { font-size: 16px; padding: 7px 12px; }
+
+    /* 메인 비주얼 */
+    .main_visual h6 { font-size: 22px; padding: 25px; }
+    .main_visual h2 { font-size: 26px; padding-left: 25px; line-height: 1.4; word-break: keep-all; }
+    .main_visual video { margin-bottom: 50px; }
+
+    /* s1 : 4개 → 2 x 2 */
+    .s1 { padding-bottom: 80px; }
+    .s1 ul { flex-wrap: wrap; gap: 20px; }
+    .s1 ul li { flex: 0 0 calc(50% - 10px); height: 280px; border-radius: 30px; font-size: 22px; }
+
+    /* s2 */
+    .s2 { padding: 80px 0; }
+    .s2 ul { gap: 30px 2%; }
+    .s2 ul li { border-radius: 24px; }
+    .s2 ul li span { font-size: 18px; margin-bottom: 24px; }
+
+    /* s3 */
+    .s3 { padding: 80px 0; }
+    .s3 h4 { font-size: 26px; margin-bottom: 50px; }
+    .s3 .inner { padding: 0 60px; }
+    .s3 .swiper-slide img { height: 220px; }
+    .s3 .swiper-slide p { font-size: 16px; }
+    .s3 .swiper-button-prev,
+    .s3 .swiper-button-next { transform: scale(0.8); }
+
+    /* 푸터 */
+    footer { margin-top: 60px; padding: 0; }   /* 높이는 reset.css 의 --hf-h(헤더와 동일)로 맞춤 */
+    footer .inner { gap: 40px; }
+}
+
+/* ==========================================================
+   모바일 (~768px)
+   ========================================================== */
+@media (max-width: 768px) {
+    .inner { padding: 0 20px; }
+
+    h4 { font-size: 22px; margin-bottom: 30px; }
+
+    /* ----- 헤더 : 햄버거 메뉴 ----- */
+    header { min-height: 0; }
+    header .inner { position: relative; flex-wrap: nowrap; padding: 0 20px; min-height: 0; }
+    header h2 { width: 110px; margin: 8px 0; }
+    header p { margin-left: auto; margin-right: 12px; }
+    header p a,
+    header p a:hover { font-size: 14px; padding: 6px 10px; border-radius: 12px; }
+
+    .menu_btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 9px;
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+    .menu_btn span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #222;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+    header.open .menu_btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    header.open .menu_btn span:nth-child(2) { opacity: 0; }
+    header.open .menu_btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* 펼쳐지는 메뉴 패널 */
+    header .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 10px 20px 20px;
+        background: #fff;
+        border-bottom: 1px solid #dedede;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        flex-direction: column;
+        
+    }
+    header.open .menu { display: flex; }
+    header .menu > li { display: block; margin: 0; text-align: left; font-size: 18px; border-bottom: 1px solid #eee; padding: 8px 0; }
+    header .menu > li:last-child { border-bottom: none; }
+
+    /* 서브메뉴 : 항상 펼쳐서 들여쓰기로 표시 */
+    header .menu .sub_menu,
+    header .menu > li:hover .sub_menu {
+        display: block;
+        position: static;
+        transform: none;
+        min-width: 0;
+        padding: 0 0 0 12px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+    header .menu .sub_menu li { font-size: 15px; line-height: 34px; }
+    header .menu .sub_menu li a { padding: 0 8px; color: #666; text-align: center;}
+
+    /* ----- 메인 비주얼 ----- */
+    .main_visual h6 { font-size: 14px; padding: 18px 20px; }
+    .main_visual h2 { font-size: 20px; padding: 0 20px; line-height: 1.45; }
+    .main_visual video { margin-bottom: 30px; }
+
+    /* ----- s1 : 2 x 2 유지, 크기만 축소 ----- */
+    .s1 { padding-bottom: 50px; }
+    .s1 ul { gap: 12px; }
+    .s1 ul li { flex: 0 0 calc(50% - 6px); height: 190px; border-radius: 22px; font-size: 16px; gap: 10px; }
+    .s1 ul li p { width: 40px; height: 40px; }
+
+    /* ----- s2 : 2열 ----- */
+    .s2 { padding: 50px 0; }
+    .s2 ul { gap: 16px 4%; }
+    .s2 ul li { width: 48%; border-radius: 20px; }
+    .s2 ul li img { width: 60%; }
+    .s2 ul li span { font-size: 16px; margin-top: 8px; margin-bottom: 16px; }
+
+    /* ----- s3 ----- */
+    .s3 { padding: 50px 0; }
+    .s3 h4 { font-size: 22px; margin-bottom: 30px; }
+    .s3 .inner { padding: 0 20px; }
+    .s3 .sigong_swiper { padding-bottom: 20px; }
+    .s3 .swiper-slide img { height: 200px; border-radius: 16px; }
+    .s3 .swiper-slide img:hover { transform: none; }
+    .s3 .swiper-slide p { font-size: 15px; }
+    .s3 .swiper-button-prev,
+    .s3 .swiper-button-next { display: none; }   /* 모바일은 터치 스와이프 */
+
+    /* ----- 푸터 ----- */
+    footer { margin-top: 40px; padding: 36px 0; }
+    footer .inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .ft_logo { width: 110px; }
+    .ft_info p span { display: inline-block; margin-right: 6px; font-size: 14px; line-height: 1.7; }
+    .ft_info .copy { margin-top: 16px; font-size: 12px; }
+}
+
+/* ==========================================================
+   작은 모바일 (~480px)
+   ========================================================== */
+@media (max-width: 480px) {
+    .main_visual h2 { font-size: 18px; }
+    .s1 ul li { height: 160px; font-size: 14px; }
+    .s1 ul li p { width: 34px; height: 34px; }
+    .s2 ul li span { font-size: 14px; }
+    .s3 .swiper-slide img { height: 180px; }
+}
+
+/* ==========================================================
+   터치 기기 : 호버가 없으므로 s1 아이콘/글자를 항상 보여줌
+   ========================================================== */
+@media (hover: none) {
+    .s1 ul li::before { opacity: 1; background: rgba(255, 255, 255, 0.72); }
+    .s1 ul li p,
+    .s1 ul li span { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   터치 대응 (~1024px) : 태블릿 + 모바일 공통
+   - 손가락 터치 영역 44px 이상 확보
+   - 호버 효과 → 탭(:active) 효과로 대체
+   - 태블릿 서브메뉴는 탭해서 열기 (script.js의 .on 클래스 사용)
+   ========================================================== */
+@media (max-width: 1024px) {
+
+    /* 더블탭 확대 지연 제거 + 탭 시 파란 박스 대신 은은한 색 */
+    a, button, input, label,
+    .s1 ul li, .s2 ul li, .swiper-slide {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(50, 74, 113, 0.15);
+    }
+    html { -webkit-text-size-adjust: 100%; }
+
+    /* ----- 헤더 터치 영역 ----- */
+    header .menu > li > a { padding: 6px 0; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+    header .menu .sub_menu li { line-height: 44px; }
+    header .menu .sub_menu li a { min-height: 44px; }
+    header p a,
+    header p a:hover { display: inline-block; padding: 12px 14px; background: transparent; color: #222; }
+    header p a:active { background: #324a71; color: #fff; }
+    .menu_btn { width: 44px; height: 44px; padding: 11px; }
+
+    /* 서브메뉴 호버 → 탭으로 열기 (태블릿 가로 메뉴 구간) */
+    header .menu .sub_menu li a:hover { background: transparent; font-weight: 400; color: #222; }
+    header .menu .sub_menu li a:active { background: #f2f5fa; color: #324a71; font-weight: 600; }
+
+    /* ----- s1 : 탭 피드백 (GSAP 인라인 transform과 충돌 없게 filter 사용) ----- */
+    .s1 ul li { transition: filter 0.15s; }
+    .s1 ul li:active { filter: brightness(0.92); }
+
+    /* ----- s2 : 호버 확대 제거 → 탭 시 살짝 확대 ----- */
+    .s2 ul li:hover img { transform: none; }
+    .s2 ul li:active { background: #f2f5fa; }
+    .s2 ul li:active img { transform: scale(1.06); }
+
+    /* ----- s3 : 호버 축소 제거 → 탭 시 살짝 눌림 ----- */
+    .s3 .swiper-slide img:hover { transform: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); }
+    .s3 .swiper-slide img:active { transform: scale(0.97); }
+    .s3 .swiper-button-prev,
+    .s3 .swiper-button-next { width: 44px; height: 44px; margin-top: -22px; transform: none; }
+
+}
+
+/* 태블릿 가로 메뉴 구간: 탭한 메뉴만 서브메뉴 열기 */
+@media (min-width: 769px) and (max-width: 1024px) {
+    header .menu > li:hover .sub_menu { display: none; }
+    header .menu > li.on .sub_menu { display: block; }
+}
+
+/* ==========================================================
+   하단 고정 상담 바 (.consult-bar) + 개인정보 동의 모달
+   - 바 관련 반응형은 전부 이 구간에만 있습니다 (수정할 때 여기만 보세요)
+   - 태블릿 : 한 줄  /  모바일 : 2줄  /  작은 모바일 : 3줄
+   ========================================================== */
+
+/* ---------- 태블릿 + 모바일 공통 (~1024px) ---------- */
+@media (max-width: 1024px) {
+    body { padding-bottom: 90px; }
+
+    .consult-bar .inner { padding: 0 30px; justify-content: center; }
+    .phone-box { display: none; }              /* 전화 안내 영역은 숨기고 폼만 */
+
+    .form-box { width: 100%; gap: 10px; }
+    .form-box .input-group { flex: 1; min-width: 0; }
+    .form-box input[type="text"],
+    .form-box input[type="tel"] { width: 100%; height: 44px; padding: 0 14px; font-size: 16px; }
+
+    .agree-group { flex-shrink: 0; white-space: nowrap; gap: 4px; font-size: 13px; }
+    .checkbox-label { gap: 6px; min-height: 28px; }
+    .checkbox-label input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-modal { padding: 10px 6px; font-size: 13px; white-space: nowrap; }
+
+    .btn-submit { flex-shrink: 0; height: 44px; min-width: 100px; padding: 0 24px; font-size: 16px; }
+    .btn-submit:hover { background: #324a71; }   /* 터치 후 호버 색이 남지 않게 */
+    .btn-submit:active { background: #263a5a; }
+
+    .btn-close { min-height: 44px; }
+}
+
+/* ---------- 모바일 (~768px) : 2줄 ----------
+   1줄: 이름 | 연락처
+   2줄: 개인정보 동의 | 상담신청                                    */
+@media (max-width: 768px) {
+    body { padding-bottom: 130px; }
+
+    .consult-bar { height: auto; }
+    .consult-bar .inner { padding: 10px 16px; }
+
+    .form-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-box input[type="text"],
+    .form-box input[type="tel"] { padding: 0 12px; border-radius: 10px; }
+
+    .agree-group { justify-content: space-between; font-size: 12px; }
+    .checkbox-label { font-size: 12px; gap: 4px; }
+    .btn-modal { font-size: 12px; padding: 10px 4px; }
+
+    .btn-submit { width: 100%; min-width: 0; padding: 0; border-radius: 10px; }
+
+    /* 모달 */
+    .modal-content { width: 90%; max-width: 460px; padding: 28px 24px; border-radius: 16px; }
+    .modal-content h3 { font-size: 18px; }
+    .modal-body p { font-size: 14px; }
+}
+
+/* ---------- 작은 모바일 (~480px) : 3줄 ----------
+   1줄: 이름 | 연락처
+   2줄: 개인정보 동의 ............ 내용보기
+   3줄: 상담신청 (전체 너비)                                        */
+@media (max-width: 480px) {
+    body { padding-bottom: 0; }
+
+    .consult-bar .inner { padding: 8px 12px; }
+    .form-box { gap: 6px 8px; }
+    .agree-group { grid-column: 1 / -1; }
+    .btn-submit { grid-column: 1 / -1; }
+}

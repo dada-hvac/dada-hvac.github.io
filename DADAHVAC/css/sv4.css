@@ -1,0 +1,92 @@
+@charset "UTF-8";
+body {
+    padding-bottom: 0;
+}
+
+/** 서비스 안내 - 에어컨 청소 **/
+main { padding-bottom: 60px; }
+
+.page_title {
+    font-size: 40px;
+    font-weight: 600;
+    text-align: center;
+    padding: 80px 0 70px;
+}
+.page_title::after {
+    content: "";
+    display: block;
+    width: 40px; height: 3px;
+    margin: 24px auto 0;
+    background: #324a71;
+}
+
+.sv_item { width: 100%; max-width: 1200px; margin: 0 auto 80px; }
+
+.sv_item h4 {
+    position: relative;
+    font-size: 26px;
+    font-weight: 600;
+    padding-left: 32px;
+    margin-bottom: 30px;
+}
+.sv_item h4::before {
+    content: "";
+    position: absolute; left: 0; top: 50%;
+    width: 16px; height: 16px; margin-top: -8px;
+    border: 4px solid #324a71;
+    border-radius: 50%;
+}
+
+.sv_item ul { margin-bottom: 40px; padding-left: 20px; }
+.sv_item ul li {
+    position: relative;
+    font-size: 17px;
+    line-height: 2;
+    color: #555;
+    padding-left: 14px;
+    word-break: keep-all;
+}
+.sv_item ul li::before { content: "•"; position: absolute; left: 0; }
+
+.sv_banner {
+    min-height: 200px;
+    padding: 30px 20px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: #f2f5fa;
+    border-radius: 12px;
+    text-align: center;
+    word-break: keep-all;
+}
+.sv_banner strong { font-size: 24px; font-weight: 600; }
+.sv_banner p + p { margin-top: 8px; font-size: 18px; color: #555; }
+
+/* 스크롤 등장 효과 (JS가 .reveal, .on을 붙임) */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.on { opacity: 1; transform: none; }
+
+/* 푸터 위 여백 중복 방지 */
+footer { margin-top: 0; }
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    .page_title { font-size: 32px; padding: 60px 0 50px; }
+    .sv_item { margin-bottom: 60px; }
+    .sv_item h4 { font-size: 22px; }
+    .sv_banner strong { font-size: 21px; }
+    .sv_banner p + p { font-size: 16px; }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+    .page_title { font-size: 28px; padding: 40px 0 40px; }
+    .sv_item h4 { font-size: 20px; padding-left: 28px; margin-bottom: 20px; }
+    .sv_item ul { padding-left: 0; margin-bottom: 60px; }
+    .sv_item ul li { font-size: 15px; line-height: 1.9; }
+    .sv_banner { min-height: 160px; padding: 24px 16px; }
+    .sv_banner strong { font-size: 18px; }
+    .sv_banner p + p { font-size: 14px; }
+    body {
+    padding-bottom: 0;
+}
+
+}

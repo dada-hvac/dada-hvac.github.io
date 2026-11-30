@@ -1,0 +1,64 @@
+/** 회사 소개 - 인사말 **/
+.greeting { padding: 100px 0 80px; }   /* 아래 여백 120px → 80px */
+
+body {
+    padding-bottom: 0;
+}
+
+.sub_title { text-align: center; margin-bottom: 80px; }
+.sub_title .eng { font-size: 15px; font-weight: 600; letter-spacing: 3px; color: #324a71; margin-bottom: 12px; }
+.sub_title h3 { font-size: 40px; font-weight: 600; }
+.sub_title h3::after {
+    content: "";
+    display: block;
+    width: 40px; height: 3px;
+    margin: 24px auto 0;
+    background: #324a71;
+}
+
+.greet_box { width: 100%; max-width: 1000px; margin: 0 auto; }
+
+.greet_head {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    padding-bottom: 50px;
+    margin-bottom: 50px;
+    border-bottom: 1px solid #dedede;
+    word-break: keep-all;
+}
+.greet_head em { font-style: normal; font-weight: 700; color: #324a71; }
+
+.greet_body p { font-size: 18px; line-height: 2; color: #555; margin-bottom: 28px; word-break: keep-all; }
+.greet_body .lead { font-size: 24px; font-weight: 600; color: #222; margin-bottom: 36px; }
+.greet_body .thanks { margin-top: 50px; margin-bottom: 8px; color: #222; font-weight: 500; }
+.greet_body .sign { text-align: right; font-size: 22px; font-weight: 700; color: #324a71; }
+
+/* 스크롤 등장 효과 (JS가 .reveal, .on 클래스를 붙임) */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.on { opacity: 1; transform: none; }
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    .greeting { padding: 70px 0 90px; }
+    .sub_title { margin-bottom: 50px; }
+    .sub_title h3 { font-size: 32px; }
+    .greet_head { font-size: 28px; padding-bottom: 36px; margin-bottom: 36px; }
+    .greet_body p { font-size: 17px; }
+    .greet_body .lead { font-size: 21px; }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+    .greeting { padding: 50px 0 70px; }
+    .sub_title h3 { font-size: 28px; }
+    .greet_head { font-size: 22px; }
+    .greet_body p { font-size: 16px; line-height: 1.9; }
+    .greet_body .lead { font-size: 18px; }
+    .greet_body .sign { font-size: 19px; }
+    body {
+    padding-bottom: 0;
+}
+
+}
