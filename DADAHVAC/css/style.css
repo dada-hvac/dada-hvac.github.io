@@ -2,9 +2,9 @@
  h4 { font-size: 30px; margin-bottom: 80px; text-align: center; }
 
 /* 메인비주얼 영상 */
-.main_visual { background: #fff; max-width: 1600px; margin: 0 auto; }
+.main_visual { background: #fff; max-width: 1600px; margin: 0 auto; max-width: 880px; max-height: 46vh; }
 .main_visual p { overflow: hidden; background: #fff; padding: 20px 4% 70px; text-align: center; }
-.main_visual video { display: block; width: 100%; max-width: 880px; max-height: 46vh; height: auto; margin: 0 auto; border-radius: 20px; object-fit: contain; background: transparent; }
+.main_visual video { display: block; width: 100%;  height: auto; margin: 0 auto; border-radius: 20px; object-fit: contain; background: transparent; }
 .main_visual h6 { font-weight: 200; font-size: 27px; padding: 35px; }
 .main_visual h2 { font-size: 30px; padding-left: 35px;}
 
