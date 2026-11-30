@@ -72,14 +72,13 @@ input[type="date"].form-control { display: block; min-width: 0; }
 .step-item {
   flex: 1;
   text-align: center;
-  padding: 18px 10px;                   /* [키움] 12px → 18px */
-  font-size: 17px;                      /* [키움] 14px → 17px */
+  padding: 18px 10px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-sub);
-  transition: all 0.3s;
 }
 
-.step-item.active {
+.step-item:nth-child(2) {
   background-color: #d3e4ff;
   color: #1e4bb8;
 }
