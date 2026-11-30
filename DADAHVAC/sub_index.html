@@ -191,5 +191,40 @@
   <script src="js/jquery-4.0.0.min.js"></script>
   <script src="js/common.js"></script>
   <script src="js/sub_script.js"></script>
+  <script>
+  (function () {
+    const steps = document.querySelectorAll('.step-header .step-item');
+    if (steps.length < 3) return;
+
+    const nameEl = document.getElementById('name');
+    const phoneEl = document.getElementById('phone');
+    const addrEl = document.getElementById('address');
+    const dateEl = document.getElementById('installDate');
+    const msgEl = document.getElementById('message');
+
+    let airTouched = false;
+    let envTouched = false;
+
+    function updateSteps() {
+      const s1Done = nameEl.value.trim() && phoneEl.value.trim() && addrEl.value.trim();
+      const s2Done = airTouched || dateEl.value.trim() || document.querySelector('input[name="brand"]:checked, input[name="pyung"]:checked');
+      const s3Done = envTouched || msgEl.value.trim();
+
+      steps[0].classList.toggle('done', !!s1Done);
+      steps[1].classList.toggle('done', !!s2Done);
+      steps[2].classList.toggle('done', !!s3Done);
+    }
+
+    [nameEl, phoneEl, addrEl, dateEl, msgEl].forEach(el => {
+      if (el) el.addEventListener('input', updateSteps);
+    });
+    document.querySelectorAll('input[name="type"], input[name="brand"], input[name="pyung"]').forEach(el => {
+      el.addEventListener('change', () => { airTouched = true; updateSteps(); });
+    });
+    document.querySelectorAll('input[name="place"], input[name="outdoor"]').forEach(el => {
+      el.addEventListener('change', () => { envTouched = true; updateSteps(); });
+    });
+  })();
+</script>
 </body>
 </html>
