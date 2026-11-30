@@ -335,8 +335,8 @@ html, body { overflow-x: hidden; }
 @media (max-width: 768px) {
     .main_visual h6 { font-size: 13px; padding: 12px 20px; }
     .main_visual h2 { font-size: 20px; padding: 0 20px; line-height: 1.4; word-break: keep-all; }
-    .main_visual p { margin: 12px 16px 36px; padding: 16px; border-radius: 14px; }
-    .main_visual video { max-height: none; border-radius: 10px; margin-bottom: 0; }
+    .main_visual p { padding: 0; margin: 12px 0 36px; }
+    .main_visual video { border-radius: 0; margin-bottom: 0; }
     .s3 .sigong_swiper { width: 100%; }
 }
 
