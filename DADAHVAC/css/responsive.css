@@ -339,12 +339,17 @@ body:not(:has(.consult-bar)) { padding-bottom: 0; }
     .main_visual video { border-radius: 0; margin-bottom: 0; }
     .s3 .sigong_swiper { width: 100%; }
 
-    footer { min-height: 0; height: auto; padding: 32px 0; }
-    footer .inner { width: 100%; flex-direction: column; align-items: flex-start; gap: 16px; }
-    .ft_info { width: 100%; }
-    .ft_info p { word-break: keep-all; line-height: 1.65; }
+    footer { min-height: 0; height: auto; padding: 24px 0; }
+    footer .inner { width: 100%; flex-direction: row; align-items: center; gap: 16px; }
+    .ft_logo { width: 76px; flex-shrink: 0; }
+    .ft_info { flex: 1; min-width: 0; }
+    .ft_info p { font-size: 12px; word-break: keep-all; line-height: 1.55; }
+    .ft_info p span { font-size: 12px; line-height: 1.55; margin-right: 4px; }
+    .ft_info .copy { margin-top: 8px; font-size: 11px; }
 }
 
 @media (max-width: 480px) {
-    body:has(.consult-bar) { padding-bottom: 0; }
+    body:has(.consult-bar) { padding-bottom: 180px; }
+    .form-box input[type="text"],
+    .form-box input[type="tel"] { min-width: 0; box-sizing: border-box; }
 }
